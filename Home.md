@@ -72,3 +72,71 @@ Incluye autenticación **JWT** y persistencia en **PostgreSQL**.
 - K6 (pruebas de carga)  
 
 ### Estructura del proyecto
+src/
+routes/ → Endpoints de auth y tasks
+middleware/ → Middleware de autenticación
+db/ → Configuración y migraciones
+index.js → Archivo principal
+
+docker-compose.yml → Orquestación de contenedores
+Dockerfile → Imagen de la API
+schema.sql → Esquema inicial de BD
+openapi.yaml → Documentación OpenAPI
+test/ → Scripts de prueba (K6)
+
+
+### Configuración
+```bash
+git clone https://github.com/isadiazac/rest-api-poc.git
+cd rest-api-poc
+
+
+Configurar archivo .env con PostgreSQL y JWT.
+
+docker compose up --build
+
+
+API: http://localhost:3000
+
+PostgreSQL: puerto 5432
+
+docker exec -it rest_api_poc_api node src/index.js migrate
+
+Endpoints
+
+GET /health – Health check
+
+POST /api/v1/auth/register – Registrar usuario
+
+POST /api/v1/auth/login – Iniciar sesión
+
+GET /api/v1/tasks – Listar tareas
+
+POST /api/v1/tasks – Crear tarea
+
+PUT /api/v1/tasks/{id} – Marcar completada
+
+DELETE /api/v1/tasks/{id} – Eliminar tarea
+
+Pruebas de carga con K6
+docker run --rm -i -v ${PWD}/test:/scripts -w /scripts grafana/k6 run k6_load_test.js
+
+
+Simula usuarios logueándose y consultando tareas.
+
+Uso con contenedores
+docker exec -it rest_api_poc_api bash
+
+
+Salir con exit o Ctrl+D.
+
+docker compose down
+
+Usuario de prueba
+
+Usuario: isabela
+
+Contraseña: 123456
+
+
+¿Quieres que también te lo prepare en formato **README.md** con portada y secciones más estilizadas para un repo de GitHub?
