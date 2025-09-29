@@ -1,4 +1,4 @@
-<wiki>
+
   <section title="Introducción">
     <p>Una API REST (Representational State Transfer) es un estilo de arquitectura que permite la comunicación entre sistemas distribuidos mediante HTTP.</p>
     <p>Se utiliza ampliamente en web apps, móviles y microservicios, ya que es flexible, escalable y fácil de integrar.</p>
@@ -115,44 +115,43 @@
         schema.sql          → Esquema inicial de BD
         openapi.yaml        → Documentación OpenAPI
         test/               → Scripts de prueba (K6)
-      </code>
-    </subsection>
+    </code>
+  </subsection>
 
-    <subsection title="Configuración">
-      <code>git clone https://github.com/isadiazac/rest-api-poc.git</code>
-      <code>cd rest-api-poc</code>
-      <p>Configurar archivo .env con PostgreSQL y JWT.</p>
-      <code>docker compose up --build</code>
-      <p>API: http://localhost:3000 - PostgreSQL: 5432</p>
-      <code>docker exec -it rest_api_poc_api node src/index.js migrate</code>
-    </subsection>
+  <subsection title="Configuración">
+    <code>git clone https://github.com/isadiazac/rest-api-poc.git</code>
+    <code>cd rest-api-poc</code>
+    <p>Configurar archivo .env con PostgreSQL y JWT.</p>
+    <code>docker compose up --build</code>
+    <p>API: http://localhost:3000 - PostgreSQL: 5432</p>
+    <code>docker exec -it rest_api_poc_api node src/index.js migrate</code>
+  </subsection>
 
-    <subsection title="Endpoints">
-      <bullet>GET /health – Health check</bullet>
-      <bullet>POST /api/v1/auth/register – Registrar usuario</bullet>
-      <bullet>POST /api/v1/auth/login – Iniciar sesión</bullet>
-      <bullet>GET /api/v1/tasks – Listar tareas</bullet>
-      <bullet>POST /api/v1/tasks – Crear tarea</bullet>
-      <bullet>PUT /api/v1/tasks/{id} – Marcar completada</bullet>
-      <bullet>DELETE /api/v1/tasks/{id} – Eliminar tarea</bullet>
-    </subsection>
+  <subsection title="Endpoints">
+    <bullet>GET /health – Health check</bullet>
+    <bullet>POST /api/v1/auth/register – Registrar usuario</bullet>
+    <bullet>POST /api/v1/auth/login – Iniciar sesión</bullet>
+    <bullet>GET /api/v1/tasks – Listar tareas</bullet>
+    <bullet>POST /api/v1/tasks – Crear tarea</bullet>
+    <bullet>PUT /api/v1/tasks/{id} – Marcar completada</bullet>
+    <bullet>DELETE /api/v1/tasks/{id} – Eliminar tarea</bullet>
+  </subsection>
 
-    <subsection title="Pruebas de carga con K6">
-      <code>
-        docker run --rm -i -v ${PWD}/test:/scripts -w /scripts grafana/k6 run k6_load_test.js
-      </code>
-      <p>Simula usuarios logueándose y consultando tareas.</p>
-    </subsection>
+  <subsection title="Pruebas de carga con K6">
+    <code>
+      docker run --rm -i -v ${PWD}/test:/scripts -w /scripts grafana/k6 run k6_load_test.js
+    </code>
+    <p>Simula usuarios logueándose y consultando tareas.</p>
+  </subsection>
 
-    <subsection title="Uso con contenedores">
-      <code>docker exec -it rest_api_poc_api bash</code>
-      <p>Salir con exit o Ctrl+D</p>
-      <code>docker compose down</code>
-    </subsection>
+  <subsection title="Uso con contenedores">
+    <code>docker exec -it rest_api_poc_api bash</code>
+    <p>Salir con exit o Ctrl+D</p>
+    <code>docker compose down</code>
+  </subsection>
 
-    <subsection title="Usuario de prueba">
-      <bullet>Usuario: isabela</bullet>
-      <bullet>Contraseña: 123456</bullet>
-    </subsection>
-  </section>
-</wiki>
+  <subsection title="Usuario de prueba">
+    <bullet>Usuario: isabela</bullet>
+    <bullet>Contraseña: 123456</bullet>
+  </subsection>
+</section>
