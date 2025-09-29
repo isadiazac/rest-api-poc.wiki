@@ -1,8 +1,8 @@
 # Wiki de APIs REST
 
 ## Introducción
-Una API REST (Representational State Transfer) es un estilo de arquitectura que permite la comunicación entre sistemas distribuidos mediante HTTP.  
-Se utiliza ampliamente en web apps, móviles y microservicios, ya que es flexible, escalable y fácil de integrar.
+Una **API REST (Representational State Transfer)** es un estilo de arquitectura que permite la comunicación entre sistemas distribuidos mediante HTTP.  
+Se utiliza ampliamente en aplicaciones web, móviles y microservicios, ya que es flexible, escalable y fácil de integrar.
 
 ---
 
@@ -15,7 +15,7 @@ Se utiliza ampliamente en web apps, móviles y microservicios, ya que es flexibl
 ---
 
 ## Buenas prácticas de diseño
-- Uso correcto de verbos HTTP (`GET`, `POST`, `PUT`, `DELETE`).  
+- Uso correcto de verbos HTTP: `GET`, `POST`, `PUT`, `DELETE`.  
 - Endpoints claros: `/api/v1/users`, `/api/v1/tasks/{id}`  
 - Versionado: `/api/v1/`  
 - Seguridad: HTTPS, JWT, OAuth2  
@@ -55,8 +55,8 @@ Se utiliza ampliamente en web apps, móviles y microservicios, ya que es flexibl
 
 ### Seguridad
 - Referencia: **OWASP Top 10**  
-- Riesgos: inyección, XSS, CSRF, sobreexposición  
-- Medidas: HTTPS, validación, JWT/OAuth2, rate limiting  
+- Riesgos: inyección, XSS, CSRF, sobreexposición de datos  
+- Medidas: HTTPS, validación de entrada, JWT/OAuth2, rate limiting  
 
 ---
 
@@ -72,71 +72,74 @@ Incluye autenticación **JWT** y persistencia en **PostgreSQL**.
 - K6 (pruebas de carga)  
 
 ### Estructura del proyecto
-src/
-routes/ → Endpoints de auth y tasks
-middleware/ → Middleware de autenticación
-db/ → Configuración y migraciones
-index.js → Archivo principal
+```
+src/  
+  routes/       → Endpoints de auth y tasks  
+  middleware/   → Middleware de autenticación  
+  db/           → Configuración y migraciones  
+  index.js      → Archivo principal  
 
-docker-compose.yml → Orquestación de contenedores
-Dockerfile → Imagen de la API
-schema.sql → Esquema inicial de BD
-openapi.yaml → Documentación OpenAPI
-test/ → Scripts de prueba (K6)
-
+docker-compose.yml → Orquestación de contenedores  
+Dockerfile          → Imagen de la API  
+schema.sql          → Esquema inicial de BD  
+openapi.yaml        → Documentación OpenAPI  
+test/               → Scripts de prueba (K6)  
+```
 
 ### Configuración
+Clonar el repositorio:
 ```bash
 git clone https://github.com/isadiazac/rest-api-poc.git
 cd rest-api-poc
+```
 
+Configurar archivo **.env** con PostgreSQL y JWT.  
 
-Configurar archivo .env con PostgreSQL y JWT.
-
+Levantar contenedores:
+```bash
 docker compose up --build
+```
 
+- API disponible en: [http://localhost:3000](http://localhost:3000)  
+- PostgreSQL escucha en el puerto `5432`  
 
-API: http://localhost:3000
-
-PostgreSQL: puerto 5432
-
+Ejecutar migraciones:
+```bash
 docker exec -it rest_api_poc_api node src/index.js migrate
+```
 
-Endpoints
+### Endpoints
+- **GET /health** – Health check  
+- **POST /api/v1/auth/register** – Registrar usuario  
+- **POST /api/v1/auth/login** – Iniciar sesión  
+- **GET /api/v1/tasks** – Listar tareas  
+- **POST /api/v1/tasks** – Crear tarea  
+- **PUT /api/v1/tasks/{id}** – Marcar completada  
+- **DELETE /api/v1/tasks/{id}** – Eliminar tarea  
 
-GET /health – Health check
-
-POST /api/v1/auth/register – Registrar usuario
-
-POST /api/v1/auth/login – Iniciar sesión
-
-GET /api/v1/tasks – Listar tareas
-
-POST /api/v1/tasks – Crear tarea
-
-PUT /api/v1/tasks/{id} – Marcar completada
-
-DELETE /api/v1/tasks/{id} – Eliminar tarea
-
-Pruebas de carga con K6
+### Pruebas de carga con K6
+```bash
 docker run --rm -i -v ${PWD}/test:/scripts -w /scripts grafana/k6 run k6_load_test.js
-
-
+```
 Simula usuarios logueándose y consultando tareas.
 
-Uso con contenedores
+### Uso con contenedores
+Entrar al contenedor:
+```bash
 docker exec -it rest_api_poc_api bash
+```
 
+Salir con:
+```bash
+exit
+```
+o `Ctrl+D`.
 
-Salir con exit o Ctrl+D.
-
+Detener servicios:
+```bash
 docker compose down
+```
 
-Usuario de prueba
-
-Usuario: isabela
-
-Contraseña: 123456
-
-
-¿Quieres que también te lo prepare en formato **README.md** con portada y secciones más estilizadas para un repo de GitHub?
+### Usuario de prueba
+- **Usuario:** `isabela`  
+- **Contraseña:** `123456`  
